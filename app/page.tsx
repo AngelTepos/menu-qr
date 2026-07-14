@@ -1,93 +1,105 @@
-export default function Home() {
+"use client";
+
+import { useState } from "react";
+
+export default function Page() {
+  const [mostrarMenu, setMostrarMenu] = useState(false);
+
+  const verMenu = () => {
+    setMostrarMenu(true);
+
+    setTimeout(() => {
+      const menu = document.getElementById("menu");
+      menu?.scrollIntoView({ behavior: "smooth" });
+    }, 150);
+  };
+
+  const palabra = "Teporochos";
+
   return (
-    <main className="min-h-screen bg-neutral-950 text-white">
-      <section className="mx-auto max-w-3xl px-6 py-10">
-        <p className="text-sm uppercase tracking-[0.3em] text-amber-400">
-          Menú digital
-        </p>
+    <main className="main-page">
+     <div className="fire-bottom" />
+      <section className="welcome-section">
+        <div className="welcome-bg" />
 
-        <h1 className="mt-4 text-4xl font-bold">
-          Restaurante Demo
-        </h1>
+        <div className="welcome-content">
+          <p className="welcome-label">
+            MENÚ DIGITAL
+          </p>
 
-        <p className="mt-4 text-neutral-300">
-          Escanea el QR, revisa nuestro menú y disfruta tu comida.
-        </p>
+          <h1 className="welcome-title">
+            Bienvenido a
 
-        <div className="mt-10 space-y-8">
-          <MenuSection
-            title="Tacos"
-            items={[
-              {
-                name: "Taco de pastor",
-                description: "Tortilla de maíz, pastor, piña, cebolla y cilantro.",
-                price: "$25",
-              },
-              {
-                name: "Taco de arrachera",
-                description: "Arrachera asada, guacamole y salsa de la casa.",
-                price: "$38",
-              },
-            ]}
-          />
+            <span className="brand-netflix" aria-label="Los Teporochos">
+              <span className="brand-los-script">
+                Los
+              </span>
 
-          <MenuSection
-            title="Bebidas"
-            items={[
-              {
-                name: "Agua de horchata",
-                description: "Agua fresca natural.",
-                price: "$30",
-              },
-              {
-                name: "Refresco",
-                description: "355 ml.",
-                price: "$25",
-              },
-            ]}
-          />
+              <span className="brand-script">
+                {palabra.split("").map((letter, index) => (
+                  <span
+                    key={index}
+                    className={`netflix-letter ${
+                      index >= 6 ? "letter-red" : "letter-white"
+                    }`}
+                    style={{ animationDelay: `${0.18 + index * 0.08}s` }}
+                  >
+                    {letter}
+                  </span>
+                ))}
+              </span>
+            </span>
+          </h1>
+
+          <p className="welcome-subtitle">
+            Tacos de corte • Parrilla mexicana
+          </p>
+
+          <p className="welcome-text">
+            Gracias por visitarnos. Presiona el botón para consultar nuestro menú.
+          </p>
+
+          <button
+            type="button"
+            onClick={verMenu}
+            className="menu-button"
+          >
+            Ver menú
+          </button>
+
+          {!mostrarMenu && (
+            <p className="scroll-hint">
+              El menú se desplegará aquí mismo.
+            </p>
+          )}
         </div>
       </section>
+
+      {mostrarMenu && (
+        <section id="menu" className="menu-section">
+          <div className="menu-header">
+            <p className="menu-label">
+              LOS TEPOROCHOS
+            </p>
+
+            <h2>
+              Nuestro Menú
+            </h2>
+
+            <p>
+              Revisa nuestras opciones y disfruta tu comida.
+            </p>
+          </div>
+
+          <div className="menu-card">
+            <img
+              src="/Menu_Teporochos.jpg"
+              alt="Menú Los Teporochos"
+              className="menu-image"
+            />
+          </div>
+        </section>
+      )}
     </main>
-  );
-}
-
-function MenuSection({
-  title,
-  items,
-}: {
-  title: string;
-  items: {
-    name: string;
-    description: string;
-    price: string;
-  }[];
-}) {
-  return (
-    <section>
-      <h2 className="border-b border-neutral-700 pb-2 text-2xl font-semibold">
-        {title}
-      </h2>
-
-      <div className="mt-4 space-y-4">
-        {items.map((item) => (
-          <article
-            key={item.name}
-            className="rounded-2xl border border-neutral-800 bg-neutral-900 p-5"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="text-lg font-semibold">{item.name}</h3>
-                <p className="mt-1 text-sm text-neutral-400">
-                  {item.description}
-                </p>
-              </div>
-
-              <p className="font-bold text-amber-400">{item.price}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
   );
 }
